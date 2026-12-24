@@ -1,0 +1,9 @@
+{
+  "name": "repairloop",
+  "private": true,
+  "scripts": {
+    "dev:api": "npm --prefix apps/api run dev",
+    "dev:web": "npm --prefix apps/web run dev",
+    "typecheck:api": "npm --prefix apps/api run typecheck"
+  }
+}
