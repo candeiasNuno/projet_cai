@@ -1,31 +1,38 @@
-export type RoleUtilisateur = 'proprietaire' | 'reparateur' | 'admin';
+export type RoleUtilisateur = "proprietaire" | "reparateur" | "admin";
 
 export type StatutDemande =
-  | 'brouillon'
-  | 'soumise'
-  | 'en_discussion'
-  | 'devis_recus'
-  | 'planifiee'
-  | 'en_reparation'
-  | 'terminee'
-  | 'irreparable'
-  | 'annulee';
+  | "brouillon"
+  | "soumise"
+  | "en_discussion"
+  | "devis_recus"
+  | "planifiee"
+  | "en_reparation"
+  | "terminee"
+  | "irreparable"
+  | "annulee";
 
-export type StatutDevis = 'en_attente' | 'accepte' | 'refuse' | 'retire' | 'expire';
+export type StatutDevis =
+  | "en_attente"
+  | "accepte"
+  | "refuse"
+  | "retire"
+  | "expire";
 
-export type StatutRendezVous = 'propose' | 'confirme' | 'annule';
+export type StatutRendezVous = "propose" | "confirme" | "annule";
 
-export type ResultatReparation = 'terminee' | 'irreparable';
+export type ResultatReparation = "terminee" | "irreparable";
 
 export interface Utilisateur {
   id: number;
   email: string;
-  mot_de_passe_hash: string;
+  mot_de_passe: string;
   nom: string;
   role: RoleUtilisateur;
   actif: 0 | 1;
   cree_le: string;
 }
+
+export type PublicUser = Omit<Utilisateur, "mot_de_passe">; // Donnees a affiche en public  
 
 export interface ProfilReparateur {
   id: number;
