@@ -1,6 +1,6 @@
-import { Utilisateur } from "../types/models.js";
-import { ProfilReparateur } from "../types/models.js";
+import { Utilisateur, ProfilReparateur } from "../types/models.js"
 
+/* ------ Interface necessaire a la creation des function ------ */
 export type RepairerProfileInput = {
   presentation: string;
   categories?: string[];
@@ -8,6 +8,7 @@ export type RepairerProfileInput = {
   disponibilites: string;
 };
 
+/* VARIABLES */
 const utils: Utilisateur[] = []; // Tableau qui stock tous les utilisateurs
 const reparateurs: ProfilReparateur[] = []; // Tableau qui stock tous les reparateurs
 let nextReparateurId = 1; // id de depart que l on va incremente a chaque fois

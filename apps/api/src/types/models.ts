@@ -32,7 +32,7 @@ export interface Utilisateur {
   cree_le: string;
 }
 
-export type PublicUser = Omit<Utilisateur, "mot_de_passe">; // Donnees a affiche en public  
+export type PublicUser = Omit<Utilisateur, "mot_de_passe">; // Donnees a affiche en public
 
 export interface ProfilReparateur {
   id: number;
