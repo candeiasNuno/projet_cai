@@ -81,9 +81,6 @@ export function modifierDemande(
   const miseAJour: DemandeReparation = {
     ...courante,
     ...data,
-    id: courante.id,
-    proprietaire_id: courante.proprietaire_id,
-    cree_le: courante.cree_le,
   };
   demandes[index] = miseAJour;
   return miseAJour;
