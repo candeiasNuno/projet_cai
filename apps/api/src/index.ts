@@ -4,6 +4,7 @@ import reparateursRoutes from "./routes/reparateur.routes.js";
 import adminRoutes from "./routes/admins.routes.js";
 import demandesRoutes from "./routes/demandes.routes.js";
 import qaRoutes from "./routes/qa.routes.js";
+import devisRoutes from "./routes/devis.routes.js";
 
 const app = express();
 const port = Number(process.env.PORT ?? 3001);
@@ -14,6 +15,7 @@ app.use("/api/users", reparateursRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/demandes", demandesRoutes);
 app.use("/api/demandes/:id/questions", qaRoutes);
+app.use("/api/demandes/:id/devis", devisRoutes);
 
 app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
