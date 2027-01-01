@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import "./NavBar.css";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import type { AuthUser } from "@/lib/api";
 
 interface NavbarProps {
   estConnecte?: boolean;

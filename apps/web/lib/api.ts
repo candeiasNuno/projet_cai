@@ -147,3 +147,22 @@ export function inscrireUtilisateurApi(payload: RegisterPayload) {
     body: JSON.stringify(payload),
   });
 }
+
+export interface LoginPayload {
+  email: string;
+  mot_de_passe: string;
+}
+
+export interface AuthUser {
+  id: number;
+  nom?: string;
+  email: string;
+  role: "proprietaire" | "reparateur" | "admin";
+}
+
+export function connexionUtilisateurApi(payload: LoginPayload) {
+  return apiFetch<{ user: AuthUser }>("/auth/login", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
