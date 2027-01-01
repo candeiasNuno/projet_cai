@@ -1,0 +1,101 @@
+main {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+/* Section héro */
+.section1 {
+  background: linear-gradient(135deg, #161d38 0%, #10182b 65%, #16223b 100%);
+  border: 1px solid var(--border, #23304a);
+  border-radius: 16px;
+  padding: 2.75rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.section1 h1 {
+  margin: 0;
+  max-width: 640px;
+  font-size: clamp(2rem, 3.6vw, 2.65rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text-main, #f8fafc);
+}
+
+.section1 p {
+  margin: 0;
+  max-width: 580px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-muted, #94a3b8);
+}
+
+.section1Links {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.section1Links a:first-child {
+  padding: 0.72rem 1.3rem;
+  border-radius: 9px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--accent, #2563eb);
+  border: 1px solid var(--accent, #2563eb);
+  transition: background-color 0.15s ease;
+}
+
+.section1Links a:first-child:hover {
+  background-color: var(--accent-hover, #1d4ed8);
+}
+
+.section1Links a:last-child {
+  padding: 0.72rem 1.3rem;
+  border-radius: 9px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main, #f8fafc);
+  background-color: rgba(15, 23, 42, 0.75);
+  border: 1px solid var(--border, #23304a);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.section1Links a:last-child:hover {
+  background-color: var(--bg-surface, #11192c);
+  border-color: var(--text-muted, #94a3b8);
+}
+
+/* Sections filtres et liste des demandes */
+main > section:not(.section1) {
+  background-color: var(--bg-surface, #11192c);
+  border: 1px solid var(--border, #23304a);
+  border-radius: 14px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+main > section:not(.section1) h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-main, #f8fafc);
+}
+
+/* Grille des demandes */
+main > section:last-child > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}

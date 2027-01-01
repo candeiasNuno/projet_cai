@@ -10,6 +10,7 @@ import {
   FiltresDemandes,
   type FiltresDemandesParams,
 } from "@/features/demandes/FiltresDemandes";
+import "./styles/home.css";
 
 export default function HomePage() {
   const [demandes, setDemandes] = useState<DemandeReparation[]>([]);
