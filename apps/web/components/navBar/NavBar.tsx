@@ -12,6 +12,26 @@ interface NavbarProps {
 }
 
 export function NavBar({ estConnecte = false, onDeconnexion }: NavbarProps) {
+  const router = useRouter();
+  const [user, setUser] = useState<AuthUser | null>(null);
+/* Lecture du fichier JSON qui stocke les connection */
+  useEffect(() => {
+    const saved = localStorage.getItem("repairloop_user");
+    if (saved) {
+      try {
+        setUser(JSON.parse(saved) as AuthUser);
+      } catch {
+        localStorage.removeItem("repairloop_user");
+      }
+    }
+  }, []);
+
+  /* Fonction de deconnextion */
+  function handleLogout() {
+    localStorage.removeItem("repairloop_user");
+    setUser(null);
+    router.push("/");
+  }
   return (
     <header className="navbar-header">
       <nav className="navbar" aria-label="Navigation principale">
@@ -45,14 +65,17 @@ export function NavBar({ estConnecte = false, onDeconnexion }: NavbarProps) {
         </ul>
 
         <div className="navbar-actions">
-          {estConnecte ? (
-            <button
-              type="button"
-              className="btn-nav-ghost"
-              onClick={onDeconnexion}
-            >
-              Se déconnecter
-            </button>
+          {user ? (
+            <>
+              <span className="navbar-user">{user.nom ?? user.email}</span>
+              <button
+                type="button"
+                className="btn-nav-ghost"
+                onClick={handleLogout}
+              >
+                Se déconnecter
+              </button>
+            </>
           ) : (
             <>
               <Link href="/connexion" className="btn-nav-ghost">
