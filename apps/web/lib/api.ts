@@ -1,0 +1,131 @@
+import type { Devis, StatutDevis } from "../types/models";
+
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001/api";
+
+export interface ApiError extends Error {
+  status: number;
+  details?: unknown;
+}
+
+/* ---------- FONCTION FEATCH ---------- */
+async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      ...(init?.headers ?? {}),
+    },
+  });
+
+  const text = await response.text();
+  let data: unknown = null;
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = text;
+    }
+  }
+
+  if (!response.ok) {
+    const message =
+      typeof data === "object" && data !== null && "erreur" in data
+        ? String((data as { erreur: unknown }).erreur)
+        : `Erreur HTTP ${response.status}`;
+    const err = new Error(message) as ApiError;
+    err.status = response.status;
+    err.details = data;
+    throw err;
+  }
+
+  return data as T;
+}
+
+/* ---------- DEMANDES ---------- */
+export function listerDemandes(query = "") {
+  const suffix = query ? `?${query}` : "";
+  return apiFetch<unknown[]>(`/demandes${suffix}`);
+}
+
+export function getTableauDeBord(proprietaireId: number) {
+  return apiFetch<{ actives: unknown[]; cloturees: unknown[] }>(
+    `/demandes/tableau-de-bord?proprietaire_id=${proprietaireId}`,
+  );
+}
+
+export function creerDemande(payload: Record<string, unknown>) {
+  return apiFetch<Record<string, unknown>>("/demandes", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function modifierDemandeApi(
+  demandeId: number,
+  payload: Record<string, unknown>,
+) {
+  return apiFetch<Record<string, unknown>>(`/demandes/${demandeId}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+/* ---------- Q&A ---------- */
+export function listerQuestions(demandeId: number) {
+  return apiFetch<unknown[]>(`/demandes/${demandeId}/questions`);
+}
+
+export function poserQuestion(
+  demandeId: number,
+  payload: { auteur_id: number; question: string },
+) {
+  return apiFetch<unknown>(`/demandes/${demandeId}/questions`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+/* ---------- DEVIS ---------- */
+export function listerDevis(demandeId: number) {
+  return apiFetch<Devis[]>(`/demandes/${demandeId}/devis`);
+}
+
+export function creerDevisApi(
+  demandeId: number,
+  payload: {
+    reparateur_id: number;
+    travaux_proposes: string;
+    prix_estime: number;
+    duree_estimee: string;
+    date_validite: string;
+  },
+) {
+  return apiFetch<Devis>(`/demandes/${demandeId}/devis`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function accepterDevisApi(demandeId: number, devisId: number) {
+  return apiFetch<Devis>(`/demandes/${demandeId}/devis/${devisId}/accepter`, {
+    method: "PATCH",
+  });
+}
+
+export function retirerDevisApi(demandeId: number, devisId: number) {
+  return apiFetch<Devis>(`/demandes/${demandeId}/devis/${devisId}/retirer`, {
+    method: "PATCH",
+  });
+}
+
+export function changerStatutDevisApi(
+  demandeId: number,
+  devisId: number,
+  statut: StatutDevis,
+) {
+  return apiFetch<Devis>(`/demandes/${demandeId}/devis/${devisId}`, {
+    method: "PATCH",
+    body: JSON.stringify({ statut }),
+  });
+}
