@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { DemandeReparation } from "../../types/models";
+import "./DemandeCard.css";
 
 interface DemandeCardProps {
   demande: DemandeReparation;

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { StatutDemande } from "@/types/models";
+import "./FiltresDemandes.css"
 
 export interface FiltresDemandesParams {
   proprietaire_id?: number;
