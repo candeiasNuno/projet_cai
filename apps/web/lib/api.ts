@@ -129,3 +129,21 @@ export function changerStatutDevisApi(
     body: JSON.stringify({ statut }),
   });
 }
+
+/* ---------- AUTH ---------- */
+export interface RegisterPayload {
+  role: "proprietaire" | "reparateur";
+  nom: string;
+  email: string;
+  mot_de_passe: string;
+  presentation?: string;
+  zone_desservie?: string;
+  disponibilites?: string;
+}
+
+export function inscrireUtilisateurApi(payload: RegisterPayload) {
+  return apiFetch<Record<string, unknown>>("/auth/register", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
