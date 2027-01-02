@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { StatutDemande } from "@/types/models";
-import "./FiltresDemandes.css"
+import "./FiltresDemandes.css";
 
 export interface FiltresDemandesParams {
   proprietaire_id?: number;
@@ -12,11 +12,13 @@ export interface FiltresDemandesParams {
 interface FiltresDemandesProps {
   onFiltrer: (filtres: FiltresDemandesParams) => void;
   masquerProprietaire?: boolean;
+  masquerStatut?: boolean;
 }
 
 export function FiltresDemandes({
   onFiltrer,
   masquerProprietaire = false,
+  masquerStatut = false,
 }: FiltresDemandesProps) {
   const [proprietaireId, setProprietaireId] = useState("");
   const [statut, setStatut] = useState("");
@@ -31,7 +33,7 @@ export function FiltresDemandes({
       }
     }
 
-    if (statut !== "") {
+    if (!masquerStatut && statut !== "") {
       filtres.statut = statut as StatutDemande;
     }
 
@@ -41,7 +43,6 @@ export function FiltresDemandes({
         filtres.categorie_id = parsed;
       }
     }
-
     return filtres;
   }
 
@@ -56,6 +57,7 @@ export function FiltresDemandes({
     setCategorieId("");
     onFiltrer({});
   }
+
   return (
     <form onSubmit={handleSubmit}>
       {!masquerProprietaire && (
@@ -72,21 +74,23 @@ export function FiltresDemandes({
         </div>
       )}
 
-      <div>
-        <label htmlFor="filtreStatut">Statut</label>
-        <select
-          id="filtreStatut"
-          value={statut}
-          onChange={(event) => setStatut(event.target.value)}
-        >
-          <option value="">Tous</option>
-          <option value="brouillon">Brouillon</option>
-          <option value="soumise">Soumise</option>
-          <option value="planifiee">Planifiée</option>
-          <option value="terminee">Terminée</option>
-          <option value="annulee">Annulée</option>
-        </select>
-      </div>
+      {!masquerStatut && (
+        <div>
+          <label htmlFor="filtreStatut">Statut</label>
+          <select
+            id="filtreStatut"
+            value={statut}
+            onChange={(event) => setStatut(event.target.value)}
+          >
+            <option value="">Tous</option>
+            <option value="brouillon">Brouillon</option>
+            <option value="soumise">Soumise</option>
+            <option value="planifiee">Planifiée</option>
+            <option value="terminee">Terminée</option>
+            <option value="annulee">Annulée</option>
+          </select>
+        </div>
+      )}
 
       <div>
         <label htmlFor="filtreCategorie">Catégorie</label>
@@ -96,13 +100,13 @@ export function FiltresDemandes({
           onChange={(event) => setCategorieId(event.target.value)}
         >
           <option value="">Toutes</option>
-          <option value="1">Plomberie</option>
-          <option value="2">Électricité</option>
-          <option value="3">Électroménager</option>
+          <option value="1">Informatique</option>
+          <option value="2">Électroménager</option>
+          <option value="3">Vélo</option>
         </select>
       </div>
 
-      <button type="submit">Filtrer</button>
+      <button type="submit">Recherche</button>
       <button type="button" onClick={handleReset}>
         Réinitialiser
       </button>

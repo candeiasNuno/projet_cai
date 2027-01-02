@@ -1,12 +1,12 @@
 /* Formulaire aligné en ligne sur une barre sombre */
-form:has(#filtreStatut) {
+form:where(:has(#filtreStatut), :has(#filtreCategorie)) {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 1rem;
 }
 
-form:has(#filtreStatut) > div {
+form:where(:has(#filtreStatut), :has(#filtreCategorie)) > div {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
@@ -14,14 +14,14 @@ form:has(#filtreStatut) > div {
   min-width: 160px;
 }
 
-form:has(#filtreStatut) label {
+form:where(:has(#filtreStatut), :has(#filtreCategorie)) label {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-muted, #94a3b8);
 }
 
-form:has(#filtreStatut) input,
-form:has(#filtreStatut) select {
+form:where(:has(#filtreStatut), :has(#filtreCategorie)) input,
+form:where(:has(#filtreStatut), :has(#filtreCategorie)) select {
   width: 100%;
   padding: 0.65rem 0.85rem;
   border-radius: 8px;
@@ -33,18 +33,18 @@ form:has(#filtreStatut) select {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-form:has(#filtreStatut) input::placeholder {
+form:where(:has(#filtreStatut), :has(#filtreCategorie)) input::placeholder {
   color: #64748b;
 }
 
-form:has(#filtreStatut) input:focus,
-form:has(#filtreStatut) select:focus {
+form:where(:has(#filtreStatut), :has(#filtreCategorie)) input:focus,
+form:where(:has(#filtreStatut), :has(#filtreCategorie)) select:focus {
   border-color: var(--accent, #2563eb);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
 }
 
 /* Boutons Filtrer et Réinitialiser */
-form:has(#filtreStatut) button {
+form:where(:has(#filtreStatut), :has(#filtreCategorie)) button {
   padding: 0.65rem 1.25rem;
   border-radius: 8px;
   font-size: 0.92rem;
@@ -54,23 +54,23 @@ form:has(#filtreStatut) button {
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-form:has(#filtreStatut) button[type="submit"] {
+form:where(:has(#filtreStatut), :has(#filtreCategorie)) button[type="submit"] {
   color: #ffffff;
   background-color: var(--accent, #2563eb);
   border: 1px solid var(--accent, #2563eb);
 }
 
-form:has(#filtreStatut) button[type="submit"]:hover {
+form:where(:has(#filtreStatut), :has(#filtreCategorie)) button[type="submit"]:hover {
   background-color: var(--accent-hover, #1d4ed8);
 }
 
-form:has(#filtreStatut) button[type="button"] {
+form:where(:has(#filtreStatut), :has(#filtreCategorie)) button[type="button"] {
   color: var(--text-main, #f8fafc);
   background-color: #162033;
   border: 1px solid #334155;
 }
 
-form:has(#filtreStatut) button[type="button"]:hover {
+form:where(:has(#filtreStatut), :has(#filtreCategorie)) button[type="button"]:hover {
   background-color: #1e2d47;
   border-color: #475569;
 }

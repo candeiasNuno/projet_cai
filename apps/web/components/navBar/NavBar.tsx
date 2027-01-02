@@ -30,6 +30,7 @@ export function NavBar({ estConnecte = false, onDeconnexion }: NavbarProps) {
   function handleLogout() {
     localStorage.removeItem("repairloop_user");
     setUser(null);
+    onDeconnexion?.();
     router.push("/");
   }
   return (
