@@ -1,4 +1,6 @@
 import { Utilisateur, ProfilReparateur } from "../types/models.js"
+import { dataUtilisateurs } from "../data/utilisateur.data.js";
+import { dataReparateurs, id } from "../data/reparateurs.data.js";
 
 /* ------ Interface necessaire a la creation des function ------ */
 export type RepairerProfileInput = {
@@ -9,9 +11,9 @@ export type RepairerProfileInput = {
 };
 
 /* VARIABLES */
-const utils: Utilisateur[] = []; // Tableau qui stock tous les utilisateurs
-const reparateurs: ProfilReparateur[] = []; // Tableau qui stock tous les reparateurs
-let nextReparateurId = 1; // id de depart que l on va incremente a chaque fois
+const utils: Utilisateur[] = [...dataUtilisateurs]; // Tableau qui stock tous les utilisateurs
+const reparateurs: ProfilReparateur[] = [...dataReparateurs]; // Tableau qui stock tous les reparateurs
+let nextReparateurId = id; // id de depart que l on va incremente a chaque fois
 
 /*
     Chaque role aura des function associe 

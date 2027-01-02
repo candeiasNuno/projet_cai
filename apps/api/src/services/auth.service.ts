@@ -8,8 +8,9 @@ import {
   trouveUtilParId,
   creeUtil,
 } from "../repositories/utilisateurs.repo.js";
+import { nextUtilisateurId } from "../data/utilisateur.data.js";
 
-let prochainId = 1;
+let prochainId = nextUtilisateurId;
 
 function toPublicUtilisateur(util: Utilisateur): PublicUser {
   const { mot_de_passe: _ignored, ...publicUser } = util;

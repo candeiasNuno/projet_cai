@@ -3,7 +3,7 @@ import type { DemandeReparation } from "../types/models";
 export const dataDemande: DemandeReparation[] = [
   {
     id: 1,
-    proprietaire_id: 12,
+    proprietaire_id: 1,
     categorie_id: 1,
     titre: "Écran fissuré sur iPhone 13",
     description:
@@ -15,7 +15,7 @@ export const dataDemande: DemandeReparation[] = [
   },
   {
     id: 2,
-    proprietaire_id: 7,
+    proprietaire_id: 1,
     categorie_id: 2,
     titre: "Machine à café qui fuit par le dessous",
     description:
@@ -27,7 +27,7 @@ export const dataDemande: DemandeReparation[] = [
   },
   {
     id: 3,
-    proprietaire_id: 12,
+    proprietaire_id: 1,
     categorie_id: 3,
     titre: "Déraillement fréquent sur vélo de route",
     description:
@@ -39,7 +39,7 @@ export const dataDemande: DemandeReparation[] = [
   },
   {
     id: 4,
-    proprietaire_id: 4,
+    proprietaire_id: 1,
     categorie_id: 1,
     titre: "Ventilateur bruyant sur PC portable",
     description:

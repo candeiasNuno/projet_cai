@@ -28,7 +28,7 @@ export interface UpdateDemandeInput {
 }
 
 /* VARIABLES */
-const demandes: DemandeReparation[] = dataDemande;
+const demandes: DemandeReparation[] = [...dataDemande];
 let nextDemandeId = id;
 
 /* ---------- FUNCTION  ---------- */
